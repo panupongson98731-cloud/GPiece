@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G Piece</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+:root {
+    --primary: #ff4500;
+    --secondary: #ff8c00;
+    --tertiary: #ffaa00;
+    --dark: #0a0a0a;
+    --darker: #050505;
+    --light: #eee;
+    --glow: rgba(255, 69, 0, 0.5);
+    --green: #32cd32;
+    --orange: #ffa500;
+    --yellow: #ffd700;
+    --purple: #9b59b6;
+    --blue: #3498db;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 100%);
+    color: var(--light);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Enhanced Particles */
+.particles { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+.particle { position:absolute; width:4px; height:4px; border-radius:50%; background:var(--primary); 
+    box-shadow:0 0 15px var(--primary), 0 0 30px var(--primary); animation:float linear infinite; }
+@keyframes float {
+    0% { transform:translateY(100vh) rotate(0deg); opacity:0; }
+    10% { opacity:1; }
+    90% { opacity:1; }
+    100% { transform:translateY(-100vh) translateX(100px) rotate(360deg); opacity:0; }
+}
+
+/* Animated Background Grid */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255,69,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,69,0,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+/* Header */
+header {
+    position:sticky; top:0; z-index:1000;
+    background: rgba(10,10,10,0.95); 
+    backdrop-filter: blur(30px) saturate(180%);
+    border-bottom:3px solid transparent;
+    border-image: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary)) 1;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:25px 5%;
+    box-shadow: 0 5px 30px rgba(255,69,0,0.3);
+}
+
+.logo { 
+    font-family:'Orbitron', sans-serif; 
+    font-size:2.8rem; 
+    font-weight:900;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--tertiary)); 
+    -webkit-background-clip:text; 
+    -webkit-text-fill-color:transparent;
+    cursor:pointer; 
+    filter: drop-shadow(0 0 30px var(--glow));
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.logo::after {
+    content: 'Update 1';
+    position: absolute;
+    bottom: -8px;
+    right: -10px;
+    font-size: 0.4em;
+    background: var(--secondary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 50px var(--primary));
+}
+
+nav ul { display:flex; gap:2.5rem; list-style:none; }
+nav a { 
+    color:var(--light); 
+    text-decoration:none; 
+    font-weight:700; 
+    font-size:1.2rem; 
+    padding:12px 20px; 
+    border-radius:10px; 
+    transition:all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+nav a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover::before {
+    width: 80%;
+}
+
+nav a:hover { 
+    color:var(--primary); 
+    text-shadow:0 0 25px var(--glow); 
+    transform:translateY(-3px);
+    background: rgba(255,69,0,0.1);
+}
+
+/* Pages */
+.page { display:none; padding:60px 5%; min-height:80vh; position: relative; z-index: 1; }
+.page.active { display:block; animation:fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes fadeInUp { 
+    from{opacity:0; transform:translateY(40px) scale(0.98);} 
+    to{opacity:1; transform:translateY(0) scale(1);} 
+}
+
+/* Enhanced Home */
+.home-container { 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    justify-content:center; 
+    text-align:center; 
+    padding:100px 20px;
+    position: relative;
+}
+
+.home-container::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,69,0,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.home-container h1 { 
+    font-family:'Orbitron', sans-serif; 
+    font-size:5rem; 
+    font-weight:900;
+    background: linear-gradient(135deg,#ff4500,#ff8c00,#ffaa00,#ff8c00,#ff4500); 
+    background-size: 200% 200%;
+    -webkit-background-clip:text; 
+    -webkit-text-fill-color:transparent;
+    filter: drop-shadow(0 0 60px var(--glow));
+    margin:30px 0;
+    animation: gradientShift 3s ease infinite;
+    letter-spacing: 3px;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.home-container p { 
+    font-size:1.8rem; 
+    color:#ccc; 
+    margin:30px 0; 
+    font-weight:600; 
+    letter-spacing:4px; 
+    text-transform: uppercase;
+    position: relative;
+}
+
+.home-container p::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+.home-buttons { 
+    display:flex; 
+    gap:40px; 
+    justify-content:center; 
+    margin-top:60px; 
+    flex-wrap:wrap; 
+}
+
+.btn { 
+    text-decoration:none; 
+    padding:20px 60px; 
+    border-radius:50px; 
+    font-size:1.4rem; 
+    font-weight:700; 
+    color:#fff; 
+    position:relative; 
+    overflow:hidden; 
+    text-transform:uppercase; 
+    letter-spacing:3px; 
+    border:3px solid transparent; 
+    transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.btn::before { 
+    content:''; 
+    position:absolute; 
+    top:50%; 
+    left:50%; 
+    width:0; 
+    height:0; 
+    border-radius:50%; 
+    background:rgba(255,255,255,0.25); 
+    transform:translate(-50%,-50%); 
+    transition:width 0.6s ease, height 0.6s ease; 
+}
+
+.btn:hover::before { width:500px; height:500px; }
+
+.btn span { position:relative; z-index:1; }
+
+.play-btn { 
+    background: linear-gradient(135deg,#ff4500,#ff8c00); 
+    box-shadow:0 15px 50px rgba(255,69,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2); 
+    border-color:var(--secondary);
+}
+
+.play-btn:hover { 
+    transform:translateY(-7px) scale(1.05); 
+    box-shadow:0 20px 70px rgba(255,69,0,0.8);
+}
+
+.discord-btn { 
+    background: linear-gradient(135deg,#5865f2,#7289da); 
+    box-shadow:0 15px 50px rgba(88,101,242,0.6), inset 0 1px 0 rgba(255,255,255,0.2); 
+    border-color:#7289da;
+}
+
+.discord-btn:hover { 
+    transform:translateY(-7px) scale(1.05); 
+    box-shadow:0 20px 70px rgba(88,101,242,0.8);
+}
+
+/* Enhanced G Fruits Page */
+.rarity-section { 
+    margin-bottom:60px;
+    animation: slideIn 0.6s ease-out backwards;
+}
+
+.rarity-section:nth-child(1) { animation-delay: 0.1s; }
+.rarity-section:nth-child(2) { animation-delay: 0.2s; }
+.rarity-section:nth-child(3) { animation-delay: 0.3s; }
+.rarity-section:nth-child(4) { animation-delay: 0.4s; }
+.rarity-section:nth-child(5) { animation-delay: 0.5s; }
+.rarity-section:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.rarity-title { 
+    font-size:2.2rem; 
+    font-weight:700; 
+    margin-bottom:30px; 
+    padding:15px 30px;
+    border-radius: 10px;
+    display:inline-block; 
+    background: linear-gradient(135deg, rgba(255,69,0,0.2), rgba(255,140,0,0.1));
+    border-left: 5px solid var(--primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 5px 20px rgba(255,69,0,0.2);
+}
+
+.cardsContainer { 
+    display:grid; 
+    grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); 
+    gap:25px; 
+}
+
+.card { 
+    padding:30px; 
+    border-radius:20px; 
+    cursor:pointer; 
+    text-align:center; 
+    font-weight:700; 
+    font-size:1.3rem; 
+    background: rgba(26,26,26,0.95); 
+    border:3px solid; 
+    position:relative; 
+    transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+    letter-spacing:2px;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover { 
+    transform:translateY(-10px) scale(1.05); 
+    box-shadow:0 20px 50px rgba(0,0,0,0.8);
+}
+
+.card.complete { 
+    border-color:var(--green); 
+    color:var(--green); 
+    box-shadow:0 0 30px rgba(50,205,50,0.5);
+    background: linear-gradient(135deg, rgba(50,205,50,0.1), rgba(26,26,26,0.95));
+}
+
+.card.complete:hover {
+    box-shadow:0 0 50px rgba(50,205,50,0.8), 0 20px 50px rgba(0,0,0,0.8);
+}
+
+.card.inprogress { 
+    border-color:var(--orange); 
+    color:var(--orange); 
+    box-shadow:0 0 30px rgba(255,165,0,0.5);
+    background: linear-gradient(135deg, rgba(255,165,0,0.1), rgba(26,26,26,0.95));
+}
+
+.card.inprogress:hover {
+    box-shadow:0 0 50px rgba(255,165,0,0.8), 0 20px 50px rgba(0,0,0,0.8);
+}
+
+.card.idea { 
+    border-color:var(--yellow); 
+    color:var(--yellow); 
+    box-shadow:0 0 30px rgba(255,215,0,0.5);
+    background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(26,26,26,0.95));
+}
+
+.card.idea:hover {
+    box-shadow:0 0 50px rgba(255,215,0,0.8), 0 20px 50px rgba(0,0,0,0.8);
+}
+
+.card strong {
+    position: relative;
+    z-index: 1;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.card:hover::after {
+    transform: scaleX(1);
+}
+
+/* Enhanced Sword Page */
+#sword .cardsContainer { 
+    display:grid; 
+    grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); 
+    gap:25px; 
+}
+
+.card.sword { 
+    font-size: 1.2rem;
+    padding: 25px;
+}
+
+.card.sword.common { 
+    border-color:#808080; 
+    color:#808080; 
+    box-shadow:0 0 30px rgba(128,128,128,0.5);
+    background: linear-gradient(135deg, rgba(128,128,128,0.1), rgba(26,26,26,0.95));
+}
+
+.card.sword.common:hover {
+    box-shadow:0 0 50px rgba(128,128,128,0.8), 0 20px 50px rgba(0,0,0,0.8);
+    transform:translateY(-10px) scale(1.08);
+}
+
+.card.sword.rare { 
+    border-color:#3498db; 
+    color:#3498db; 
+    box-shadow:0 0 30px rgba(52,152,219,0.5);
+    background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(26,26,26,0.95));
+}
+
+.card.sword.rare:hover {
+    box-shadow:0 0 50px rgba(52,152,219,0.8), 0 20px 50px rgba(0,0,0,0.8);
+    transform:translateY(-10px) scale(1.08);
+}
+
+.card.sword.legendary { 
+    border-color:#9b59b6; 
+    color:#9b59b6; 
+    box-shadow:0 0 30px rgba(155,89,182,0.5);
+    background: linear-gradient(135deg, rgba(155,89,182,0.1), rgba(26,26,26,0.95));
+}
+
+.card.sword.legendary:hover {
+    box-shadow:0 0 50px rgba(155,89,182,0.8), 0 20px 50px rgba(0,0,0,0.8);
+    transform:translateY(-10px) scale(1.08);
+}
+
+.card.sword.event { 
+    border-color:#e74c3c; 
+    color:#e74c3c; 
+    box-shadow:0 0 30px rgba(231,76,60,0.5);
+    background: linear-gradient(135deg, rgba(231,76,60,0.1), rgba(26,26,26,0.95));
+}
+
+.card.sword.event:hover {
+    box-shadow:0 0 50px rgba(231,76,60,0.8), 0 20px 50px rgba(0,0,0,0.8);
+    transform:translateY(-10px) scale(1.08);
+}
+
+.card.sword.secret { 
+    border-color:var(--primary); 
+    color:var(--primary); 
+    box-shadow:0 0 30px rgba(255,69,0,0.5);
+    background: linear-gradient(135deg, rgba(255,69,0,0.1), rgba(26,26,26,0.95));
+}
+
+.card.sword.secret:hover {
+    box-shadow:0 0 50px rgba(255,69,0,0.8), 0 20px 50px rgba(0,0,0,0.8);
+    transform:translateY(-10px) scale(1.08) rotate(2deg);
+}
+
+/* Enhanced Footer */
+footer { 
+    text-align:center; 
+    padding:40px; 
+    border-top:3px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--primary), transparent) 1;
+    margin-top:80px; 
+    font-weight:600; 
+    letter-spacing:2px;
+    background: rgba(10,10,10,0.8);
+    backdrop-filter: blur(20px);
+    position: relative;
+    z-index: 1;
+}
+
+/* Status Legend */
+.status-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: rgba(26,26,26,0.8);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.legend-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px currentColor;
+}
+
+/* Responsive */
+@media(max-width:900px){ 
+    .home-container h1{font-size:3.5rem;} 
+    .home-buttons{flex-direction:column; width:100%; max-width:350px;} 
+    .logo { font-size: 2rem; }
+    nav ul { gap: 1.5rem; }
+    nav a { font-size: 1rem; padding: 10px 15px; }
+    .cardsContainer { grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); }
+}
+
+@media(max-width:600px){
+    .home-container h1{font-size:2.5rem;}
+    .rarity-title { font-size: 1.5rem; }
+    .card { font-size: 1.1rem; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<header>
+    <div class="logo" onclick="showPage('home')">G PIECE</div>
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('gfruit'); return false;">G Fruits</a></li>
+            <li><a href="#" onclick="showPage('sword'); return false;">Swords</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- Home -->
+    <section id="home" class="page active">
+        <div class="home-container">
+            <h1>WELCOME TO G PIECE</h1>
+            <p>Discover The Ultimate Collection</p>
+            <div class="home-buttons">
+            <a href="https://www.roblox.com/games/83465249478581/G-Piece-Maintenance" target="_blank" class="btn play-btn"><span>Play game</span></a>
+            <a href="https://discord.gg/zDsQYT5qVT" target="_blank" class="btn discord-btn"><span>DISCORD</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- G Fruits -->
+    <section id="gfruit" class="page">
+        <div class="status-legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background: var(--green);"></div>
+                <span>Complete</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: var(--orange);"></div>
+                <span>In Progress</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: var(--yellow);"></div>
+                <span>Idea</span>
+            </div>
+        </div>
+        <!-- Fruits will be injected by JS -->
+    </section>
+
+    <!-- Swords -->
+    <section id="sword" class="page">
+        <!-- Swords will be injected by JS -->
+    </section>
+</main>
+
+<footer>
+    &copy; 2025 G PIECE  | ALL RIGHTS RESERVED | MADE WITH ABDUL
+</footer>
+
+<script>
+// Enhanced Floating particles
+function createParticles(){
+    const container=document.getElementById('particles');
+    for(let i=0;i<40;i++){
+        const p=document.createElement('div');
+        p.className='particle';
+        p.style.left=Math.random()*100+'%';
+        p.style.animationDuration=(Math.random()*15+10)+'s';
+        p.style.animationDelay=Math.random()*8+'s';
+        const size = Math.random()*3+2;
+        p.style.width=size+'px';
+        p.style.height=size+'px';
+        container.appendChild(p);
+    }
+}
+createParticles();
+
+// Page switch with smooth transition
+function showPage(pageId){
+    const currentPage = document.querySelector('.page.active');
+    currentPage.style.animation = 'fadeOut 0.3s ease-out';
+    
+    setTimeout(() => {
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+        const newPage = document.getElementById(pageId);
+        newPage.classList.add('active');
+        newPage.style.animation = 'fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }, 300);
+}
+
+// Fruits data with rarity
+const fruitsData=[
+    {
+        rarity:"Special",
+        fruits:[
+            {name:"Skull Flare",status:"complete"}
+        ]
+    },
+    {
+        rarity:"Legendary",
+        fruits:[
+            {name:"Blast",status:"complete"},
+            {name:"Divine",status:"complete"},
+            {name:"Froze",status:"complete"},
+            {name:"Volcano",status:"complete"}
+        ]
+    },
+    {
+        rarity:"Epic",
+        fruits:[
+            {name:"Rumble",status:"complete"},
+            {name:"Rubber",status:"inprogress"},
+            {name:"Orbital",status:"idea"}
+        ]
+    },
+    {
+        rarity:"Uncommon",
+        fruits:[
+            {name:"Paw",status:"inprogress"},
+            {name:"Barrier",status:"complete"},
+            {name:"Bull",status:"complete"}
+        ]
+    },
+    {
+        rarity:"Common",
+        fruits:[
+            {name:"Invisible",status:"idea"},
+            {name:"Explosion",status:"idea"},
+            {name:"Heart",status:"idea"}
+        ]
+    }
+];
+
+// Swords data with rarity
+const swordsData=[
+    {
+        rarity:"Secret",
+        swords:[
+            {name:"Cid"}
+        ]
+    },
+    {
+        rarity:"Event",
+        swords:[
+            {name:"Reaper Scythe"}
+        ]
+    },
+    {
+        rarity:"Legendary",
+        swords:[
+            {name:"Crucifix Blade"}
+        ]
+    },
+    {
+        rarity:"Rare",
+        swords:[
+            {name:"Black Sword"},
+            {name:"Giga Blade"},
+            {name:"Rengoku"}
+        ]
+    },
+    {
+        rarity:"Common",
+        swords:[
+            {name:"Katana"},
+            {name:"Magic Stuff"}
+        ]
+    }
+];
+
+// Inject fruits with rarity sections
+const gfruitSection = document.getElementById('gfruit');
+
+fruitsData.forEach((section, index)=>{
+    const rarityDiv = document.createElement('div');
+    rarityDiv.className='rarity-section';
+    rarityDiv.innerHTML=`<div class="rarity-title">${section.rarity}</div>`;
+    const cardsDiv = document.createElement('div');
+    cardsDiv.className='cardsContainer';
+
+    section.fruits.forEach(f=>{
+        const card = document.createElement('div');
+        card.className='card '+f.status;
+        card.innerHTML=`<strong>${f.name}</strong>`;
+        cardsDiv.appendChild(card);
+    });
+
+    rarityDiv.appendChild(cardsDiv);
+    gfruitSection.appendChild(rarityDiv);
+});
+
+// Inject swords with rarity sections
+const swordSection = document.getElementById('sword');
+
+swordsData.forEach((section, index)=>{
+    const rarityDiv = document.createElement('div');
+    rarityDiv.className='rarity-section';
+    rarityDiv.innerHTML=`<div class="rarity-title">${section.rarity}</div>`;
+    const cardsDiv = document.createElement('div');
+    cardsDiv.className='cardsContainer';
+
+    section.swords.forEach(s=>{
+        const card = document.createElement('div');
+        card.className='card sword '+section.rarity.toLowerCase();
+        card.innerHTML=`<strong>${s.name}</strong>`;
+        cardsDiv.appendChild(card);
+    });
+
+    rarityDiv.appendChild(cardsDiv);
+    swordSection.appendChild(rarityDiv);
+});
+
+// Add fadeOut animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(-20px); }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
